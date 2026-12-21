@@ -28,7 +28,7 @@ module Loans
   # A positive reminder interval repeats every interval days after checkout.
   # True if today is a reminder day. Do not remind on or before checkout.
   def remind?(checkout, today, interval)
-    today >= checkout && (today - checkout) % interval == 0
+    today > checkout && (today - checkout) % interval == 0
   end
 
   # Count overdue loans as of today. Loans due today aren't overdue.
